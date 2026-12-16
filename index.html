@@ -4,13 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0,maximum-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#131818">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Strada">
+  <link rel="manifest" href="./manifest.webmanifest">
   <title>STRADA — Passo Sera</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2050%2050%22%20%3E%3Cstyle%3Esvg%7Bfill%3A%23151a20%7D%40media(prefers-color-scheme%3Adark)%7Bsvg%7Bfill%3A%23f4f4ed%7D%7D%3C%2Fstyle%3E%3Cpath%20transform%3D%22translate(9.8%209)%20skewX(-17)%22%20d%3D%22M1%2032v-6.7h26c2.6%200%203.9-1%203.9-3.1%200-1.6-.9-2.7-3.5-2.7H11.2C4%2019.5.8%2016.3.8%2010.1.8%203.4%204.7%200%2012.5%200H39v6.75H13.4c-2.8%200-4.1.9-4.1%203.05%200%201.8%201.2%202.8%203.7%202.8h16.2c7.1%200%2010.2%203.3%2010.2%209.3%200%206.7-4.1%2010.1-11.8%2010.1Z%22%2F%3E%3C%2Fsvg%3E">
-  <script type="module" crossorigin src="./assets/index-CyaNYD3D.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DwoqtC1Q.css">
+  <script type="module" crossorigin src="./assets/index-DguVwvFW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-RvMzd5_a.css">
+  <meta name="description" content="24 km alpine-to-coast driving game with online multiplayer for phone, tablet and laptop.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STRADA — Passo Sera">
+  <meta property="og:description" content="Drive solo or race friends online on a 24 km mountain road — works on phone, tablet and laptop.">
+  <script type="application/json" id="strada-packs">{"files":{"models/0.car":[0,0,3005596],"models/pass.bin":[0,3005596,1466536],"models/pace.bin":[0,4472132,162992],"models/0-lite.car":[1,0,189356],"models/1-lite.car":[1,189356,203664],"models/2-lite.car":[1,393020,225916],"models/3-lite.car":[1,618936,362276],"models/4-lite.car":[1,981212,382508],"models/5-lite.car":[1,1363720,351748],"models/ali.bin":[2,0,49532],"models/argine.bin":[2,49532,31648],"models/cascata.bin":[2,81180,703680],"models/crinale.bin":[2,784860,130512],"models/cronometro.bin":[2,915372,116023],"models/falesia.bin":[2,1031395,420928],"models/funivia.bin":[2,1452323,196351],"models/ivy.bin":[2,1648674,185363],"models/lampglass.bin":[2,1834037,235592],"models/osservatorio.bin":[2,2069629,423648],"models/pietra.bin":[2,2493277,91560],"models/porto.bin":[2,2584837,536538],"models/rami.bin":[2,3121375,11676],"models/sottobosco.bin":[2,3133051,33048],"models/stella.bin":[2,3166099,1967308],"models/villages.bin":[3,0,3539752],"models/riva.bin":[4,0,1289248],"models/1.car":[5,0,3291092],"models/2.car":[6,0,2977324],"models/6.car":[7,0,2568712],"models/6-lite.car":[8,0,187916]},"groups":[["./models/set-start-07c60ed441555676.bin",4635124,3],["./models/set-traffic-ab3199990247da34.bin",1715468,6],["./models/set-scenery-8ebb9f18c3b86b01.bin",5133407,15],["./models/set-settlements-8a4d56d51633f455.bin",3539752,1],["./models/set-shores-9c210f32e2f7d1a9.bin",1289248,1],["./models/set-falco-946588b9a5ea6937.bin",3291092,1],["./models/set-strale-b903106765358b93.bin",2977324,1],["./models/set-svj-01b49306f883d735.bin",2568712,1],["./models/set-svjlite-e4e6eac94cc8f840.bin",187916,1]]}</script>
+  <link rel="preload" href="./models/set-start-07c60ed441555676.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/set-traffic-ab3199990247da34.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/set-scenery-8ebb9f18c3b86b01.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/set-settlements-8a4d56d51633f455.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/set-shores-9c210f32e2f7d1a9.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/tunnels.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/bridges.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="./models/lago.bin" as="fetch" crossorigin="anonymous" fetchpriority="low">
 </head>
 <body>
   <canvas id="world" aria-label="Strada driving game"></canvas>
+  <div id="mpTags" aria-hidden="true"></div>
+  <div id="mpBanner" hidden></div>
   <main id="hud" hidden></main>
   <div id="overlay" hidden></div>
   <div id="load">
@@ -30,6 +50,7 @@
       <aside class="boarding" aria-label="Driving controls">
         <span><kbd>W</kbd> Drive</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake</span><span><kbd>C</kbd> Camera</span><span><kbd>Esc</kbd> Menu</span>
       </aside>
+      <p class="boardingTouch">Steer left · Gas &amp; brake right · Pause for online &amp; cars</p>
       <div class="loadMeter">
         <p id="loadMessage" role="status">Opening the route</p>
         <span class="loadNumber" aria-hidden="true"></span>
