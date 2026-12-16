@@ -5,7 +5,7 @@ import {asset} from './asset.js'
 import {tunnelLampColors} from './tunnels-light.js'
 import {mix,smooth,tunnels,ranges,tunnelShade} from './route.js'
 
-export const surfaceFiles=['weather','chip','fields','beads','bark','schist','slate','groves','treeline.webp','luce.webp','tramonto.webp','aretes.webp']
+export const surfaceFiles=['weather.webp','chip.webp','fields.webp','beads.webp','bark.webp','schist.webp','slate.webp','groves.webp','treeline.webp','luce.webp','tramonto.webp','aretes.webp']
 export async function fetchMaps(names,onLoad){
   const loader=new T.TextureLoader()
   const items=await Promise.all(names.map(async n=>{
@@ -56,14 +56,14 @@ export class LightRig {
     u.dusk.value=a
     u.seaGate.value=smooth(17260,20620,d)
     u.sun.value.set(Math.sin(az)*Math.cos(h),Math.sin(h),-Math.cos(az)*Math.cos(h))
-    u.keyLight.value.set(mix(1.09,1.22,a),mix(.94,.639,a),mix(.71,.32,a))
-    u.bounce.value.set(mix(.465,.378,a),mix(.495,.341,a),mix(.547,.39,a))
-    u.mist.value.set(mix(.728,.803,a),mix(.805,.623,a),mix(.871,.571,a))
+    u.keyLight.value.set(mix(1.38,1.48,a),mix(1.22,.86,a),mix(.96,.48,a))
+    u.bounce.value.set(mix(.64,.52,a),mix(.68,.48,a),mix(.75,.55,a))
+    u.mist.value.set(mix(.82,.86,a),mix(.88,.72,a),mix(.94,.66,a))
     if(cover>0){
       const k=u.keyLight.value,b=u.bounce.value,m=u.mist.value
-      k.multiplyScalar(1-.933*cover)
-      b.set(mix(b.x,.489-a*.079,cover),mix(b.y,.541-a*.131,cover),mix(b.z,.593-a*.151,cover))
-      m.set(mix(m.x,.566-a*.107,cover),mix(m.y,.625-a*.159,cover),mix(m.z,.675-a*.171,cover))
+      k.multiplyScalar(1-.55*cover)
+      b.set(mix(b.x,.64-a*.06,cover),mix(b.y,.70-a*.10,cover),mix(b.z,.76-a*.12,cover))
+      m.set(mix(m.x,.68-a*.08,cover),mix(m.y,.74-a*.12,cover),mix(m.z,.79-a*.14,cover))
     }
     u.under.value=tunnelShade(d)
     u.odometer.value=d

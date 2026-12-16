@@ -215,13 +215,13 @@ export class AcousticCues{
     }
   }
   shift(delta,p){
-    const up=delta>0,id=p[29]
-    const len=up?[.151,.092,.243][id]:.126
+    const up=delta>0,car=p[29]|0,id=[0,1,2,0,1,2,3][car]??0
+    const len=up?[.151,.092,.243,.212,.105,.311,.088][car]??.126:.126
     const load=.36+.26*p[1]+.316*p[2]+.155*p[3]
-    const pitch=(id===2?.883:id===1?1.124:1)*(.957+.087*this.rng())
+    const pitch=(id===2?.883:id===1?1.124:id===3?1.09:1)*(.957+.087*this.rng())
     const inside=p[14],behind=p[19]*(1-.312*p[34])
     const pull=(.89+.234*inside)*(.628+.427*behind)
-    const side=id===2?.289:up?.21:-.21
+    const side=id===2?.289:id===3?.13:up?.21:-.21
     // First the driver, then the transmission, then the driveline
     // taking up torque again. The induction blip comes from the motor.
     this.contact('lever',(.031*behind+.151*inside)*(id===2?1.18:1),0,side,pitch)
@@ -245,7 +245,7 @@ export class AcousticCues{
     const compression=clamp(Math.sqrt(plastic/154000),0,1)
     const force=(.08+.624*f+.296*compression)*(1-.37*shear)
     const rail=!data.traffic&&railAt(state.d??0,side)
-    const pitch=(.926+r()*.154)*(state.packet[29]===2?1.096:1)
+    const pitch=(.926+r()*.154)*(state.packet[29]===2?1.096:state.packet[29]===6?1.028:1)
     const panel=(.912+.149*r())*(1-.114*abs(nz))
     const late=.008+r()*.025
     // contactFrame is shared with body damage. Only normal compression

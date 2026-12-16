@@ -110,7 +110,7 @@ test('Tyre flex uses the shared full material and cannot select the shell, calip
     assert.match(source,/vLocal=position;/)
     assert.match(source,/vFace=normal;/)
     assert.match(source,/flexCasing\(tyrePoint,tyreNormal\);/)
-    if(data.id===0)assert.match(source,/aeroPoint=tyrePoint,aeroNormal=tyreNormal;/)
+    if(data.variant===0)assert.match(source,/aeroPoint=tyrePoint,aeroNormal=tyreNormal;/)
     else assert.match(source,/gl_Position=.*tyrePoint/)
     assert.deepEqual(Object.keys(data.wheel.attributes).sort(),['finish','normal','position'])
     for(const angle of [-1.4,0,.81]){

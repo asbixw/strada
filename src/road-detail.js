@@ -2,7 +2,7 @@ import {ranges,bridges,towns,tunnels,clamp,smooth} from './route.js'
 
 // World-space stations shared by wheel contact, audio, and the streamed
 // road. Both types of cover span the joint between two pavement triangles.
-export const drainLane=4.187,buttonLane=4.056
+export const drainLane=5.687,buttonLane=5.556
 export const drainStep=46,buttonStep=16
 export const drainStart=22,buttonStart=10
 export function drainAt(d){
@@ -17,9 +17,9 @@ export function studAt(d){
 // wheel sample. Even at high speed the very short glass stud is felt once.
 export function shoulderContact(previous,d,l,wheel){
   const lane=Math.abs(l)
-  if(lane<3.86||lane>4.5)return 0
+  if(lane<5.36||lane>6.0)return 0
   const centre=.5*(previous+d),half=.5*Math.abs(previous-d)
-  if(l>0&&lane>3.92){
+  if(l>0&&lane>5.42){
     const c=drainStart+drainStep*Math.round((centre-drainStart)/drainStep)
     const gap=Math.max(0,Math.abs(centre-c)-half)
     if(gap<.346&&drainAt(c)){

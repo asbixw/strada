@@ -26,8 +26,8 @@ const loader=document.getElementById('load')
 const saveKey='strada-passo-sera-1'
 function settings(){
   const p={
-    sky:0,weather:0,layout:0,difficulty:0,camera:0,car:0,assist:0,gearbox:0,quality:0,dynamic:true,frameLimit:0,traffic:true,hands:true,imperial:true,vibration:false,cinematic:!matchMedia('(prefers-reduced-motion: reduce)').matches,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
-    muted:false,track:0,rival:0,sfx:.8,music:.38,fps:false,best:0,paints:lineup.map(c=>c.tint),designs:lineup.map(()=>designFor())
+    sky:1,weather:3,layout:0,difficulty:0,camera:0,car:0,assist:0,gearbox:0,quality:0,dynamic:true,frameLimit:0,traffic:false,hands:true,imperial:true,vibration:false,cinematic:!matchMedia('(prefers-reduced-motion: reduce)').matches,motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,
+    muted:false,track:0,rival:0,sfx:.8,music:.84,octane:true,redline:true,musicMix:true,fps:false,best:0,paints:lineup.map(c=>c.tint),designs:lineup.map(()=>designFor())
   }
   if(staging)return p
   let data
@@ -41,6 +41,24 @@ function settings(){
       if(key in caps)p[key]=clamp(Math.round(value),0,caps[key])
       else p[key]=clamp(value,0,key==='best'?1e6:1)
     }
+  }
+  if(data.adeleAudio){
+    p.sfx=.8
+    p.music=.84
+    p.muted=false
+    p.track=0
+  }
+  if(!data.musicMix){
+    p.music=Math.max(p.music??0,.84)
+    p.musicMix=true
+  }
+  if(!data.octane){
+    p.track=0
+    p.octane=true
+  }
+  if(!data.redline){
+    p.track=0
+    p.redline=true
   }
   p.paints=p.paints.map((col,i)=>normalizedPaint(colours,col,data.paints?.[i]))
   p.designs=lineup.map((_,i)=>designFor(data.designs?.[i]))
@@ -147,7 +165,7 @@ export class Strada {
     const g=this.game,s=this.state
     g.scale=1;g.nature.density=1;g.resize()
     window.show=(d=0,style='afternoon',view=0,orb=null,l=1.38)=>{
-      s.select(g.car.data.id)
+      s.select(g.car.data.variant??g.car.data.id)
       s.weather=g.rig.weather
       s.reset(d);s.l=l;s.lamps=tunnelShade(d)
       g.rig.style=style;g.camIndex=view
@@ -318,7 +336,7 @@ export class Strada {
     }
     if(name==='next'){
       p.muted=false
-      if(!p.music)p.music=.38
+      if(!p.music)p.music=.84
       this.audio.switchTrack((p.track+1)%tracks.length)
       this.applyPrefs()
     }

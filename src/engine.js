@@ -48,7 +48,7 @@ export class MotorSynth{
     const pole=hz=>1-Math.exp(-2*Math.PI*hz/sampleRate)
     this.pDC=pole(25)
     this.pBlend=pole(8.1)
-    this.pGlass=[pole(916),pole(1132),pole(1240)]
+    this.pGlass=[pole(916),pole(1132),pole(1240),pole(1186)]
     const k=Math.tan(Math.PI*Math.min(.39,7810/sampleRate))
     const norm=1/(1+k/.674+k*k)
     this.lp0=k*k*norm
@@ -59,10 +59,11 @@ export class MotorSynth{
     if(typeof data==='number'){this.control=data;return}
     if(this.envelope<.0001)this.val.set(data)
     if(data[40]&&data[40]!==this.target[40]&&this.control&&this.envelope>.17)this.weather.reverse(data[40])
-    const id=data[29]|0
+    const carId=data[29]|0
+    const id=[0,1,2,0,1,2,3][carId]??0
     if(id!==this.id&&this.cars[id]){
       this.id=id
-      this.power.select(id)
+      this.power.select(carId)
     }
     this.target.set(data)
   }
@@ -108,7 +109,7 @@ export class MotorSynth{
     let cab=x[14],j=this.tap
     const id=this.id,glass=this.pGlass[id]
     const earL=this.earL,earR=this.earR,mask=this.mask
-    const absorption=id===0?.861:id===1?.772:.717
+    const absorption=id===0?.861:id===1?.772:id===2?.717:.742
     for(let i=0;i<n;i++){
       cab+=dx[14]
       this.envelope+=this.pBlend*(gain-this.envelope)

@@ -104,7 +104,7 @@ void main(){
     vec4 chipTex=texture2D(chip,uv*.213);
     vec4 rainTex=texture2D(weather,uv*vec2(.087,.071));
     vec3 pavement=vec3(.305,.3,.296)+(chipTex.b-.5)*.212;
-    float mark=step(abs(lane-3.937),.057)+step(lane,.057)*step(abs(mod(d+5.,9.)-4.5),1.71);
+    float mark=step(abs(lane-5.437),.057)+step(abs(lane-1.81),.057)*step(abs(mod(d+5.,9.)-4.5),1.71);
     pavement+=vec3(.349,.332,.312)*mark;
     pavement*=1.-rainTex.g*.378*damp;
     pavement*=bounce*.974+keyLight*.379*surfaceLight(P,norm);
@@ -122,8 +122,8 @@ void main(){
   float fine=(rock.b-.5)*.8+(grit.b-.5)*.58;
   float large=(top.r-.5)*.55+(shape.z-.5)*.45;
   float grain=large+fine;
-  float shoulder=smoothstep(3.63,4.52,lane+.19*grain);
-  float sideGutter=smoothstep(3.85,4.334,lane+grain*.07);
+  float shoulder=smoothstep(5.13,6.02,lane+.19*grain);
+  float sideGutter=smoothstep(5.35,5.834,lane+grain*.07);
   float laneWear=.5+.5*sin(lane*3.59+.3+shape.x*.49);
   float wear=smoothstep(.03,1.,laneWear)*smoothstep(.19,.62,lane)*(1.-shoulder);
   float inside=max(paint.r,max(paint.g,paint.b));
@@ -147,8 +147,8 @@ void main(){
   float fw=max(.002,fwidth(coord.x));
   float broken=1.-smoothstep(1.692,1.72+fwidth(d),abs(mod(d+5.,9.)-4.5));
   float x=lane+grain*.008;
-  float edge=1.-smoothstep(.049-fw*.52,.06+fw*.54,abs(x-3.937));
-  float stripe=1.-smoothstep(.05-fw*.45,.062+fw*.57,x);
+  float edge=1.-smoothstep(.049-fw*.52,.06+fw*.54,abs(x-5.437));
+  float stripe=1.-smoothstep(.05-fw*.45,.062+fw*.57,abs(x-1.81));
   float lines=max(edge,stripe*broken);
   lines*=smoothstep(-.44,-.16,fine+.41*large-top.a*.57);
   base=mix(base,vec3(.812,.79,.719)+grain*.29,lines*.83);
@@ -159,7 +159,7 @@ void main(){
     // Timing transponders read the centre of each stripe. Scrub away a
     // little of the temporary chalk on the same wheel tracks as the road.
     float split=abs(d-round(d/4000.)*4000.);
-    float border=1.-smoothstep(3.783-fw,3.8+fw,x);
+    float border=1.-smoothstep(5.283-fw,5.3+fw,x);
     float cover=border*smoothstep(-.493,-.172,fine+.41*large-top.a*.57)*(1.-wear*.235);
     if(d>23995.&&d<24005.){
       // A three-rank chequer, filtered analytically down to the horizon.
@@ -195,7 +195,7 @@ void main(){
   }
   float seal=1.-smoothstep(.006,.015,abs(x-4.106));
   base*=1.-.15*seal;
-  float occlusion=1.-.44*smoothstep(3.96,4.588,lane)-.109*shoulder;
+  float occlusion=1.-.44*smoothstep(5.46,6.088,lane)-.109*shoulder;
   float ao;
   vec3 artificial=localLight(P,playerPos,playerDir,brakePower,max(inside,lampsOn),grain,lampOutput[0],ao);
   if(crashLight.w>0.){

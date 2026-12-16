@@ -11,7 +11,7 @@ export const WRECK_DELTA_V=15
 // (forward,right). At the renderer boundary only, convert to (x, y, z).
 const hulls=setup.map((cfg,i)=>{
   const w=lineup[i].edge-.011,n=cfg.nose-.028,b=cfg.tail-.018
-  const shoulder=i===0 ? .178:i===1 ? .137:.091
+  const shoulder=[.178,.137,.091][i%3]
   return [[n,-w+shoulder],[n,w-shoulder],[n-.298,w],[-b+.232,w],[-b,w-shoulder],[-b,-w+shoulder],[-b+.232,-w],[n-.298,-w]]
 })
 
@@ -73,7 +73,7 @@ function faceContact(a,b){
 }
 function local(a,x,y,nx,ny){
   return {
-    point:[-a.r*x+a.c*y,.549+(a.id===2 ? .013:0),-(a.c*x+a.r*y)],
+    point:[-a.r*x+a.c*y,.549+(a.id%3===2 ? .013:0),-(a.c*x+a.r*y)],
     normal:[-a.r*nx+a.c*ny,0,-(a.c*nx+a.r*ny)]
   }
 }
@@ -94,7 +94,7 @@ export function mechanicalDamage(s,id,point,dv){
     const hit=clamp(corner*severity*1.154*proximity,0,1)
     tyres[i]+=(1-tyres[i])*hit
   }
-  const zone=.284+.716*smooth(-.86,id===1 ? .71:1.15,z)
+  const zone=.284+.716*smooth(-.86,id%3===1 ? .71:1.15,z)
   const damage=smooth(2.85,17.2,dv)*zone*(1-.231*corner)
   s.engineDamage=1-(1-(s.engineDamage||0))*(1-damage)
 }
@@ -188,6 +188,10 @@ function solve(a,b,{nx,ny,depth,x,y},railSide,rails,station){
     }else{
       b.s.delay=max(b.s.delay,clamp(otherDeltaV*.059,.21,1.72))
       b.s.brake=1
+      if(a.isPlayer&&otherDeltaV>=1.5){
+        b.s.cleared=true
+        b.s.active=false
+      }
     }
     if(otherDeltaV>=WRECK_DELTA_V)b.s.wrecked=true
   }
@@ -238,11 +242,11 @@ export function roadWidth(d,side,rails){
   const deck=blend(d,bridges,6)
   const tunnel=blend(d,tunnels,7)
   const ordinary=side<0?RAIL-.033:PAVE+.135
-  return ordinary+deck*(PAVE+.057-ordinary)+tunnel*(4.405-ordinary)+(rails?.offset(d,side)??0)
+  return ordinary+deck*(PAVE+.057-ordinary)+tunnel*(5.905-ordinary)+(rails?.offset(d,side)??0)
 }
 export function barrierContact(s,isPlayer=true,rails=s.rails){
   const side=s.l<0?-1:1
-  if(abs(s.l)<1.747)return
+  if(abs(s.l)<3.2)return
   const width=roadWidth(s.d,side,rails)
   const id=isPlayer?s.carId:s.id
   const v=s.yaw+(!isPlayer&&s.sign<0?PI:0),c=cos(v),r=sin(v)

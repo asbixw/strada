@@ -29,7 +29,16 @@ export function powerBank(rate){
       teeth:[13,18,23,28,32],outlet:251,mount:106,
       runner:[-.193,.294,.166,-.235,.065,.247],
       ducts:[2.207,3.785,6.472],modes:[92,156,262,407,637,997,1880],
-      chamber:142,throat:557,flap:2810}
+      chamber:142,throat:557,flap:2810},
+    {name:'SVJ',rpm:8500,scale:.918,lag:0,turbo:0,
+      spacing:[.75,1.25,.75,1.25,.75,1.25,.75,1.25,.75,1.25,.75,1.25],
+      gain:[1.03,.90,1.04,.94,1.08,.88,1.02,.97,1.09,.86,1.0,.95],
+      mountArm:[.91,.24,-.88,.83,-.31,-.97,.87,.32,-.92,.78,-.25,-.89],
+      height:.404,mix:.72,rock:.44,torque:1.45,
+      teeth:[13,17,21,24,27,30,33],outlet:468,mount:148,
+      runner:[-.071,.043,.062,-.038,.019,.055,-.064,.029,.047,-.033,.024,.011],
+      ducts:[1.55,2.6,4.9],modes:[128,220,350,540,790,1510,2550],
+      chamber:196,throat:918,flap:4380}
   ]
   function tune(y,energy){
     let dc=0
@@ -48,7 +57,7 @@ export function powerBank(rate){
     return y
   }
   function response(model,side,id){
-    const skew=1+side*(id===2?.045:id===0?.016:.024)
+    const skew=1+side*(id===2?.045:id===0?.016:id===3?.031:.024)
     const length=Math.ceil(.027*rate),mouth=Math.ceil(.0154*rate)
     const pipe=new Float32Array(length),edge=new Float32Array(length)
     const intake=new Float32Array(mouth)
@@ -79,7 +88,7 @@ export function powerBank(rate){
     const z=Math.round(.00079*rate*skew)
     const fast=Math.exp(-17422/rate),flow=Math.exp(-1471/rate),slow=Math.exp(-429/rate)
     let high=1,mid=1,bottom=1
-    const damp=1-Math.exp(-2*Math.PI*(id===2?2461:id===0?3182:4513)/rate)
+    const damp=1-Math.exp(-2*Math.PI*(id===2?2461:id===0?3182:id===3?4210:4513)/rate)
     let echo=0,cone=0,returning=0
     for(let i=0;i<length;i++){
       const jet=(mid-high)-.273*(bottom-mid)
@@ -182,11 +191,13 @@ export class PowerUnit{
     this.blow=this.drive=this.flex=this.mass=0
     this.cloud=this.gust=this.core=this.plume=this.mix=this.surge=this.column=0
     this.heat=this.releaseLoad=0
-    this.select(this.carId)
+    this.select(this.selected)
   }
   select(id){
-    const car=this.car=this.cars[id]||this.cars[0]
-    this.carId=car.id
+    this.selected=id
+    const index=[0,1,2,0,1,2,3][id]??0
+    const car=this.car=this.cars[index]||this.cars[0]
+    this.carId=index
     this.cyl=0
     this.next=this.cycle*car.spacing.length
     this.charge=0;this.gate=0;this.turbine=0;this.turbo=0
@@ -254,7 +265,7 @@ export class PowerUnit{
     const down=x[84],brake=x[85],gear=Math.round(x[82])
     const closing=x[83]*(1-down)
     const flowHz=2*Math.PI*m.throat*dt*(.74+.317*rpm/m.rpm+.229*torque)
-    const runner=2*Math.PI*dt*(id===2?785:id===0?1026:1477)*(.857+.178*torque+.061*rpm/m.rpm)
+    const runner=2*Math.PI*dt*(id===2?785:id===0?1026:id===3?1320:1477)*(.857+.178*torque+.061*rpm/m.rpm)
     const rotorHz=2*Math.PI*dt*(869+2151*this.charge+106*this.flutter)
     const gateLoss=id===2?4.13:7.03
     const casing=this.caseHz
@@ -309,7 +320,7 @@ export class PowerUnit{
         let loss=0
         if(this.limiter>=1){loss=1;this.limiter--}
         const power=(.191+.059*rev+.148*demand+.122*this.rise+.094*this.releaseLoad)*(1-.401*cut*(1-down))
-        const rasp=(.217+.436*demand+.368*this.flap+.111*this.rise)*(id===1?1.21:id===2?.964:1.01)
+        const rasp=(.217+.436*demand+.368*this.flap+.111*this.rise)*(id===1?1.21:id===2?.964:id===3?1.14:1.01)
         const past=(phase*count-this.next)*120*this.rate/(rpm*count)
         this.fire(j,rpm,power, demand,rasp,loss,wear,this.idle,past)
       }
@@ -346,7 +357,7 @@ export class PowerUnit{
       // turbulent wake excite the outlet over different bandwidths.
       this.core+=outlet*this.plume
       this.plume+=outlet*(b-this.core-.684*this.plume)
-      const opening=(.078+.481*demand+.209*rev+.317*this.releaseLoad)*(id===2?.782:.936)
+      const opening=(.078+.481*demand+.209*rev+.317*this.releaseLoad)*(id===2?.782:id===3?.894:.936)
       const turbulence=(this.gust*.868+this.plume*.802+(this.cloud-this.gust)*.492+
         (this.mechanical-this.cloud)*.241)*opening*(.321+1.89*this.blow+.843*Math.abs(flow))
       const closed=(1-this.flap)*(1-.917*demand)
@@ -385,7 +396,7 @@ export class PowerUnit{
         (this.gearBand+(.143+.261*reverse)*w[(this.mesh*4096)&4095])
       const center=body+inlet*intakeGain+turbine*(1+.17*front)+transmission*(1+.42*cab)
       const shellLoss=1-moving*(.257-.229*demand-.142*this.releaseLoad+.088*closed)
-      const gain=(id===2?.934:.898)*live*hear*(1-.076*cab)*shellLoss
+      const gain=(id===2?.934:id===3?.902:.898)*live*hear*(1-.076*cab)*shellLoss
       const gust=.937+.791*this.cloud+.153*this.jet
       const outL=this.exhaustL*gust+turbulence
       const outR=this.exhaustR*gust+turbulence*.913

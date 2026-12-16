@@ -13,7 +13,7 @@ const commuter=[
   {redline:6040,gears:[48,77,116,156,213,263]},
   {redline:4680,gears:[36,63,97,135,174,208]}
 ]
-const cylinders=[6,10,6,4,6,4]
+const cylinders=[6,10,6,4,6,4,12]
 const listenerGain=[1,.872,.823,.72,.92]
 // Basins are set back from the chapels and clock towers in villages.js.
 const basins=[[3356.438,1],[8208.227,-1],[10912.227,1],[21768.438,-1]]

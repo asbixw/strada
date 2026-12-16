@@ -18,7 +18,7 @@ export function prepareGlass({rest,normal,ids,scale,variant}){
     label[i]=slot+1
     vertices[slot].push(i*3)
   }
-  if(variant>=3){
+  if(variant>=3&&variant<=5){
     const lower=[.945,1.036,.994][variant-3]??.945
     const front=[-.115,-.175,-.44][variant-3]??-.115
     const rear=[1.612,1.667,1.928][variant-3]??1.612

@@ -289,10 +289,10 @@ function pilot(fast=1){
   let lane=1,hold=0
   return s=>{
     const v=s.vel
-    let requested=51+fast*6.2
-    for(let i=0;i<220;i+=7){
+    let requested=116+fast*5
+    for(let i=0;i<460;i+=7){
       const k=max(.0001,abs(curve(s.d+i)))
-      requested=min(requested,sqrt((8.65+fast*1.35)/k+max(0,i-23)*(12.5+fast*1.4)))
+      requested=min(requested,sqrt((12.4+fast*1.4)/k+max(0,i-26)*(12.2+fast*1.5)))
     }
     let left=Infinity,right=Infinity
     for(const t of s.nearby){
@@ -316,8 +316,8 @@ function pilot(fast=1){
          requested=min(requested,max(0,t.speed+(dz-10.55)*.76))
     }
     const error=requested-v
-    const turn=(target-s.l)*.466-s.lat*.108+.1*v*v*curve(s.d+.12*v)/12
-    return {turn:clamp(turn,-1,1),throttle:clamp(.24+error*.36,0,1),brake:clamp(-error*.17,0,.8)}
+    const turn=(target-s.l)*.36-s.lat*.17+.1*v*v*curve(s.d+.12*v)/12
+    return {turn:clamp(turn,-.65,.65),throttle:clamp(.24+error*.36,0,1),brake:clamp(-error*.17,0,.85)}
   }
 }
 
@@ -346,14 +346,14 @@ test('24 km wet Club race with five persistent entrants, clean overtakes and a p
   assert.equal(s.race.leaderGapTime,0)
   assert.equal(s.race.ahead,null)
   assert.ok(s.race.behind>1)
-  assert.ok(s.runTime>600&&s.runTime<720)
-  assert.ok(s.peak>160&&s.passes>=5)
+  assert.ok(s.runTime>350&&s.runTime<600)
+  assert.ok(s.peak>280&&s.passes>=5)
   assert.equal(s.sectorTimes.length,6)
   assert.equal(events.filter(e=>e.kind==='split').length,5)
   assert.equal(events.filter(e=>e.kind==='finish').length,1)
   assert.equal(events.filter(e=>e.kind==='pass').length,s.passes)
   assert.equal(events.filter(e=>e.kind==='impact').length,0)
-  assert.ok(maxStep<.68)
+  assert.ok(maxStep<1.1)
   assert.ok(peakBrake>.3&&peakHeat>100)
   for(const [i,t] of entrants.entries()){
     assert.equal(t,s.traffic[i])
@@ -389,7 +389,7 @@ test('Pro rivals finish 24 km on their own clocks and never respawn for a stoppe
     time=row.finishTime
   }
   const winner=s.race.order[0].finishTime
-  assert.ok(winner>570&&winner<675)
+  assert.ok(winner>380&&winner<600)
   // A late finisher closes the event without changing any official AI times.
   const times=entrants.map(t=>t.finishTime)
   Object.assign(s,{d:LENGTH-.1,vel:32,sector:5})

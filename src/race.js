@@ -18,11 +18,11 @@ export const raceGrid=[
 // in m/s², terminal speed in m/s. Pace depends only on the driver, road,
 // surface and car. A slower player doesn't slow a clear road ahead.
 const drivers=[
-  {reaction:.24,power:.693,grip:7.18,brake:5.11,top:48.6,phase:1.6},
-  {reaction:.17,power:.757,grip:7.37,brake:5.36,top:48.1,phase:5.8},
-  {reaction:.32,power:.859,grip:7.27,brake:5.22,top:46.5,phase:3.3},
-  {reaction:.36,power:.769,grip:7.48,brake:5.47,top:50.1,phase:4.7},
-  {reaction:.41,power:.708,grip:7.15,brake:5.31,top:49.3,phase:.1}
+  {reaction:.24,power:.85,grip:12.6,brake:10.8,top:116.5,phase:1.6},
+  {reaction:.17,power:.88,grip:13.0,brake:11.2,top:115.5,phase:5.8},
+  {reaction:.32,power:.90,grip:12.4,brake:10.6,top:114.5,phase:3.3},
+  {reaction:.36,power:.89,grip:13.4,brake:11.5,top:118.5,phase:4.7},
+  {reaction:.41,power:.86,grip:12.5,brake:10.9,top:117.2,phase:.1}
 ]
 
 function weather(s,t){
@@ -65,8 +65,8 @@ class Opponent {
     this.autopilot=true
     this.manual=false
     this.reaction=driver.reaction*(level ? .52:.71)
-    this.power=min(1,driver.power+.217*level)
-    this.desired=driver.top+12.6*level
+    this.power=min(1,driver.power+.15*level)
+    this.desired=driver.top+10*level
     this.targetSpeed=0
     this.input={throttle:0,turn:0,brake:0,hand:0}
     weather(s,this)
@@ -104,11 +104,11 @@ export function resetRace(s){
 function pace(t,level){
   const p=t.driver,u=max(0,t.speed)
   const dampness=t.wetness*(1-.53*t.lamps)
-  const grip=(p.grip+2.18*level)*(1.077-.085*dampness-.025*t.rain)
-  const decel=(p.brake+2.12*level)*(1.06-.078*dampness)
+  const grip=(p.grip+5.2*level)*(1.077-.085*dampness-.025*t.rain)
+  const decel=(p.brake+4.2*level)*(1.06-.078*dampness)
   const margin=9.7+u*.247
   let limit=t.desired*t.desired
-  for(let i=0;i<=246;i+=6){
+  for(let i=0;i<=540;i+=6){
     const d=t.d+i,k=abs(curve(d))
     if(k<.001)continue
     const style=1+.049*sin(p.phase+d*.00634)+.031*sin(p.phase*2.7+d*.0184)
@@ -146,7 +146,7 @@ function plan(s,t){
     const b=row.car||s
     if(b===t||b.finished)continue
     const dz=b.d-t.d
-    if(dz< -45||dz>132)continue
+    if(dz< -45||dz>165)continue
     const margin=clearance(b)
     if(dz> -21&&dz<44)close=true
     if(dz>0&&dz<gap&&abs(t.l-b.l)<margin+.21){
@@ -159,7 +159,7 @@ function plan(s,t){
   // approaching cars from behind and the intended side of other passers.
   if(leader&&t.time>t.commit&&t.d>34&&gap>5.7){
     const v=leadingSpeed(leader),closure=max(0,u-v)
-    if(gap<min(125,40+closure*2.07)&&
+    if(gap<min(155,40+closure*2.2)&&
         (v<free-.86||closure>1.2||leader.wrecked||leader.delay>.12)){
       const choice=abs(leader.l)>.56?-sign(leader.l):side
       if(openSide(s,t,choice,gap,leader)){
@@ -176,12 +176,12 @@ function plan(s,t){
   const paired=close||t.d<72||t.time<t.commit
   let lane=paired?1.87*side:line
   if(!paired&&abs(t.l)>.83)side=sign(t.l)
-  let low=-2.87,high=2.87
+  let low=-4.35,high=4.35
   for(const row of race.order){
     const b=row.car||s
     if(b===t||b.finished)continue
     const dz=b.d-t.d
-    if(dz< -10||dz>96)continue
+    if(dz< -10||dz>195)continue
     const v=leadingSpeed(b)
     const margin=clearance(b)
     const overlap=abs(t.l-b.l)
@@ -200,12 +200,12 @@ function plan(s,t){
   // vehicle. Neither driver should steer back into it to make room for
   // the car passing on its far side.
   if(low<=high)lane=clamp(lane,low,high)
-  lane=clamp(lane,-2.87,2.87)
+  lane=clamp(lane,-4.35,4.35)
   for(const row of race.order){
     const b=row.car||s
     if(b===t||b.finished)continue
     const dz=b.d-t.d
-    if(dz<=0||dz>139)continue
+    if(dz<=0||dz>165)continue
     const v=leadingSpeed(b),margin=clearance(b),overlap=abs(t.l-b.l)
     const onLine=abs(lane-b.l)<margin
     if(overlap>margin+.08&&!onLine)continue
@@ -230,7 +230,7 @@ function navigate(t,dt){
   t.delay=max(0,t.delay-dt)
   const u=t.speed
   const input=t.input
-  t.lane=damp(t.lane,t.targetLane,3.8,dt)
+  t.lane=damp(t.lane,t.targetLane,5.2,dt)
   if(t.wrecked){
     t.wreckTime+=dt
     if(t.wreckTime>3.1&&abs(u)<2)t.yaw=damp(t.yaw,0,3.14,dt)

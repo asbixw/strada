@@ -111,7 +111,7 @@ function guardrail(b,d,s){
 }
 function handrail(b,d){
   const start=b.pos.length/3
-  const wood=[.337,.243,.164],x=4.675
+  const wood=[.337,.243,.164],x=6.175
   // A low larch parapet, with split planks and overlapping iron shoes.
   ribbon(b,d,x-.07,.384,x-.07,.519,wood,-1)
   ribbon(b,d,x-.07,.519,x-.057,.533,wood,-1)
@@ -157,10 +157,10 @@ function fixtures(b,g,d){
     }
     if(!bridge){
       const edge=b.pos.length/3
-      ribbon(b,d,4.35,-.061,4.35,.086,concrete)
-      ribbon(b,d,4.35,.086,4.368,.107,concrete)
-      ribbon(b,d,4.368,.107,4.616,.124,concrete)
-      ribbon(b,d,4.616,.124,4.625,-.05,shoulder)
+      ribbon(b,d,5.85,-.061,5.85,.086,concrete)
+      ribbon(b,d,5.85,.086,5.868,.107,concrete)
+      ribbon(b,d,5.868,.107,6.116,.124,concrete)
+      ribbon(b,d,6.116,.124,6.125,-.05,shoulder)
       span(b,edge,0,0)
       span(b,edge,1,2)
     }
@@ -187,7 +187,7 @@ function crownNormals(packet){
 }
 function vergePoint(d,l){
   const p=groundPoint(d,l)
-  if(Math.abs(l)<=6.25&&ranges(d,tunnels,4))p.y=Math.min(p.y,roadPoint(d,l,-.068).y)
+  if(Math.abs(l)<=7.75&&ranges(d,tunnels,4))p.y=Math.min(p.y,roadPoint(d,l,-.068).y)
   return p
 }
 
@@ -214,7 +214,7 @@ export function roadData(start){
   const data=[]
   const b=new Batch(),hill=new Batch(),road=new Batch(),sig=new Batch()
   b.contour=[]
-  strip(road,[-4.585,-3.96,-2.36,0,2.36,3.96,4.585],start,end,2,(d,l)=>roadPoint(d,l,-.00117*l*l))
+  strip(road,[-6.085,-5.46,-3.3,0,3.3,5.46,6.085],start,end,2,(d,l)=>roadPoint(d,l,-.00117*l*l))
   // Paint lamp tint into the vertices across each tunnel threshold. The
   // road ahead already has its own exposure when viewed through a portal.
   for(let d=start;d<=end;d+=2){

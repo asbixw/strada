@@ -130,6 +130,7 @@ export class Renderer {
     maps.bosco={value:loam}
     maps.onda={value:windTable}
     this.trafficData=lite
+    this.extraLite=new Map()
     this.rival=new Rival(this.scene,lite)
     this.trafficPool=new Map()
     this.localCars=[]
@@ -208,6 +209,11 @@ export class Renderer {
   }
   async changeCar(id,tint=lineup[id].tint){
     if(!this.data[id])this.data[id]=await vehicleData(id)
+    let lite=this.trafficData[id]
+    if(!lite){
+      lite=this.extraLite.get(id)
+      if(!lite){lite=await vehicleData(id,true);this.extraLite.set(id,lite)}
+    }
     prepareCoachView(this.data[id])
     this.crashes?.reset()
     this.cockpit?.repair?.()
@@ -239,7 +245,7 @@ export class Renderer {
       car.shell.add(z)
       car.cover=z
       // The puddle pass only needs a lighter silhouette.
-      const reflector=new Motor(this.trafficData[id],this.u,common,tint)
+      const reflector=new Motor(lite,this.u,common,tint)
       reflector.traverse(o=>o.layers.set(8))
       reflector.renderOrder=-38
       pair={car,reflector}
@@ -345,7 +351,7 @@ export class Renderer {
     const a=heading(d)+(s.yaw||0)
     this.car.position.copy(roadPoint(d,l,-.00117*l*l+.009))
     this.car.rotation.set(Math.atan(grade(d)),-a,Math.atan(bank(d)),'YXZ')
-    const brake=s.brakeLight??s.brake??0,light=Math.max(this.u.under.value,s.lamps||0,this.u.dusk.value*.62,this.u.rainCloud.value*.895)
+    const brake=s.brakeLight??s.brake??0,light=Math.max(.85,this.u.under.value,s.lamps||0,this.u.dusk.value*.62,this.u.rainCloud.value*.895)
     this.car.pose(s.rearWheel??s.wheel??0,s.steer||0,s.pitch||0,s.roll||0,s.heave||0,brake,light,s.reverseLight,s.frontWheel,s.ride,shutter?s:null)
     setCoat(this.car.params,s)
     this.car.updateAero?.(s)
@@ -366,7 +372,7 @@ export class Renderer {
     const cars=this.trafficPool,lights=this.u.cars.value,axes=this.u.axes.value
     const list=s.nearby??[]
     const back=this.look.enabled||this.incident?278:this.camIndex===4?146:26
-    const visible=t=>t.active&&Math.abs(t.d-s.d)<278&&(t.d>s.d-back||orbit)
+    const visible=t=>t.active&&!t.wrecked&&!t.cleared&&Math.abs(t.d-s.d)<278&&(t.d>s.d-back||orbit)
     for(const [t,car] of cars)if(!visible(t)||!list.includes(t)){
       this.standby[car.data.variant??t.id].push(car)
       car.removeFromParent()

@@ -175,8 +175,9 @@ export class Menu {
     if(this.page==='pause'){
       const challenge=s.competing?row('standings','Standings','chequers',s.race.place+' / '+s.race.total)+row('endRace','Leave race','road'):
         (s.racing?'':row('race','Road race','chequers'))+row('trial',s.racing?'Leave time trial':'Time trial','timer')
+      const openRoad=row('openRoad','Free drive (no cars)','road')
       body='<nav>'+row('resume','Resume','resume')+(event&&s.started?'':row('garage','Change car','car'))+
-        bookmark+row('route','Route map','pin')+challenge+times+
+        openRoad+bookmark+row('route','Route map','pin')+challenge+times+
         row('photo','Photo mode','photo')+row('settings','Settings','tune')+row('controls','Controls','controls')+row('restart','Restart','restart')+'</nav>'
       footer=hints(['select','Select','Enter'],['resume','Resume','Esc'])
       if(matchMedia('(pointer:coarse)').matches){
@@ -214,7 +215,7 @@ export class Menu {
     if(this.page==='workshop'){
       const paint=p.paints[s.carId]
       const order=p.designs[s.carId]
-      body='<div class="stack"><div class="kicker">Verona &nbsp; / &nbsp; '+car.name+'</div><div class="subhead">'+colours[paint][0]+(order[0]===2?' &nbsp; Nº '+raceNumbers[s.carId]:'')+'</div>'+
+      body='<div class="stack"><div class="kicker">Verona &nbsp; / &nbsp; '+car.name+'</div><div class="subhead">'+colours[paint][0]+(order[0]===2?' &nbsp; Nº '+raceNumbers[s.carId%raceNumbers.length]:'')+'</div>'+
         '<div class="swatches">'+colours.map(([label,hex],i)=>'<button data-action="paint-'+i+'" aria-label="'+label+'" title="'+label+'" class="swatch '+(i===paint?'on':'')+'" style="--color:'+hex+'"></button>').join('')+'</div>'+
         adjust('repaint','Colour',colours[paint][0])+
         designOptions.map((choices,i)=>adjust('order-'+i,['Livery','Finish','Wheels'][i],choices[order[i]])).join('')+
@@ -402,7 +403,7 @@ export class Menu {
       }else if(labels[key]){
         const n=labels[key].length
         p[key]=(p[key]+step+n)%n
-        if(key==='track'){app.audio.switchTrack(p.track);p.muted=false;if(!p.music)p.music=.35}
+        if(key==='track'){app.audio.switchTrack(p.track);p.muted=false;if(!p.music)p.music=.84}
       }else if(key==='cinematic'){
         if(!event&&!app.reducedMotion.matches)p.cinematic=!p.cinematic
       }else if(key!=='traffic'||!event)p[key]=!p[key]
@@ -414,6 +415,12 @@ export class Menu {
     if(event&&(name.startsWith('site-')||name.startsWith('sector-')||['siteNow','travelNow','bookmarkNow','race','raceNow','lookouts','trialNow'].includes(name)))return
     if(s.competing&&['trial','endTrial','endTrialNow'].includes(name))return
     if(!s.competing&&['endRace','endRaceNow','standings'].includes(name))return
+    if(name==='openRoad'){
+      p.traffic=false
+      app.applyPrefs()
+      app.restart(event?0:s.d,'drive')
+      return
+    }
     if(name==='raceNow'){app.restart(0,'race');return}
     if(name==='endRaceNow'){app.restart(s.d,'drive');return}
     if(name.startsWith('car-')){

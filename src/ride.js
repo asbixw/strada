@@ -6,14 +6,15 @@ import {bridges,clamp,mix,noise,ranges,smooth} from './route.js'
 const {abs,exp,max,min}=Math
 // Nominal speed at which a *deep* film starts to lift an unloaded tread.
 // The wide track rubber clears water less readily than the narrower tyres.
-const skimStart=[33,30.5,34]
+const skimStart=[33,30.5,34,33,30.5,34,33]
 
 // Match the STR1 hub coordinates and the additional 34 mm wet tread offset
 // in contact-trails. These positions are relative to the body origin, which
 // is slightly different from the centre of mass used in the yaw equation.
-const patches=[
+const basePatches=[
   [.842,-1.202,1.338], [.885,-1.317,1.453], [.823,-1.177,1.313]
 ].map(([hub,f,r])=>({x:Math.fround(hub)+.034,f:Math.fround(f),r:Math.fround(r)}))
+const patches=[...basePatches,basePatches[0],basePatches[1],basePatches[2],basePatches[0]]
 
 function wheel(x,z){
   return {x,z,d:0,l:0,load:0,grip:1,shoulder:0,paint:0,puddle:0,film:0,
@@ -125,17 +126,17 @@ export function sampleRide(s,cfg,dt,speed,cy,sy,weightF,g){
     w.d=d
     w.l=l
     const lane=abs(l)
-    w.shoulder=smooth(3.71,4.36,lane)
+    w.shoulder=smooth(5.21,5.86,lane)
     edge=max(edge,w.shoulder)
-    // Continuous white edge and the short centre dashes. A 150 mm tread
+    // Continuous white edge and the two dashed lane dividers. A 150 mm tread
     // footprint rounds the raised paint and its lower wet friction.
     const dash=abs(((d+5)%9+9)%9-4.5)
-    w.paint=1-smooth(.019,.151,abs(lane-3.937))+
-      (1-smooth(.019,.151,lane))*(1-smooth(1.63,1.78,dash))
+    w.paint=1-smooth(.019,.151,abs(lane-5.437))+
+      (1-smooth(.019,.151,abs(lane-1.81)))*(1-smooth(1.63,1.78,dash))
     const sample=sampler?sampler(l,d):0
     w.puddle=Number.isFinite(sample)?clamp(sample,0,1)*wet:0
     w.film=wet>0?mix(w.film,w.puddle,w.puddle>w.film?join:shed):0
-    w.stud=lane>3.86?shoulderContact(previous,d,l,w):0
+    w.stud=lane>5.36?shoulderContact(previous,d,l,w):0
     // At speed a continuous pool can support part of the footprint. A
     // lightly loaded or deflating tyre clears it less readily. A damp
     // road without standing water never produces this extra loss.

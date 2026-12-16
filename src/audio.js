@@ -4,8 +4,9 @@ import {AcousticCues} from './sonic-cues.js'
 import {readSurface,SonicState} from './sonic-state.js'
 import {impactRate} from './incident.js'
 
-export const tracks=['Afterglow','Highline']
-const trackUrl=i=>asset('./sound/'+tracks[i]+'.mp3')
+export const tracks=['High Octane','Redline']
+const trackFiles=['High-Octane','Redline']
+const trackUrl=i=>asset('./sound/'+(trackFiles[i]||trackFiles[0])+'.mp3')
 const move=(param,to,now,seconds=.045)=>param.setTargetAtTime(to,now,seconds)
 function bus(ac,dest,gain=1){
   const node=ac.createGain()
@@ -206,7 +207,14 @@ export class AudioDirector{
     this.fx=bus(ac,this.mix,0)
     this.menu=bus(ac,this.mix,0)
     this.duck=bus(ac,this.mix)
-    this.score=bus(ac,this.duck,0)
+    this.score=bus(ac,null,0)
+    // Let the score lead the mix, rounding only the harshest top end.
+    this.muffle=ac.createBiquadFilter()
+    this.muffle.type='lowpass'
+    this.muffle.frequency.value=4800
+    this.muffle.Q.value=.3
+    this.score.connect(this.muffle)
+    this.muffle.connect(this.duck)
     this.world=bus(ac,this.fx)
     const body=this.body=ac.createBiquadFilter()
     body.type='peaking'
@@ -298,7 +306,7 @@ export class AudioDirector{
     const t=this.ac.currentTime,p=this.prefs
     move(this.mix.gain,p.muted?0:.804,t,.032)
     move(this.fx.gain,(this.pause?0:1.04)*p.sfx,t,.027)
-    move(this.score.gain,p.music*(this.pause?.543:.492),t,.183)
+    move(this.score.gain,p.music*(this.pause?.68:.98),t,.183)
     move(this.menu.gain,p.sfx*.691,t,.025)
     this.perspective(this.cutaway?1:p.camera)
     if(p.muted||!p.sfx)this.cues.clear(true)

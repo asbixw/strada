@@ -45,7 +45,7 @@ function placePalette(raw,frames,slots){
   const tilt=new Int8Array(buffer,slots*20,slots*2)
   let min=Infinity,max=-Infinity
   for(let i=0;i<slots;i++){
-    const j=i*3, l=raw[j]/1024, t=raw[j+1]/1024
+    const j=i*3, rawL=raw[j]/1024, l=Math.abs(rawL)>1.5?rawL+Math.sign(rawL)*1.5:rawL*1.35, t=raw[j+1]/1024
     min=Math.min(min,t);max=Math.max(max,t)
     const k=Math.floor(t),f=t-k,w=1-f,b=(k+16)*8
     const a=frames[b+3]*w+frames[b+11]*f

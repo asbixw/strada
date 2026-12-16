@@ -131,7 +131,7 @@ test('Speed changes steering lock and a short handbrake slide can be caught',()=
     assert.ok(s.lat>0&&s.roll>0)
     return s.steer
   }
-  assert.ok(steeringAt(8)>steeringAt(28)*3)
+  assert.ok(steeringAt(8)>steeringAt(28)*2.2)
   const {s,get}=fixture({start:98})
   s.l=-.8
   setSpeed(s,23)

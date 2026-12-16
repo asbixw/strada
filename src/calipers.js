@@ -18,6 +18,7 @@ export function prepareCalipers(data){
     if(Math.abs(Math.abs(x)-offset)>.116 || y*y+dz*dz>.0635)break
     const wheel=(z<0?2:0)+(x>0?1:0)
     if(wheel!==part){
+      if(part===0)break
       if(wheel!==part-1)return data
       cuts.unshift(first)
       part=wheel
@@ -25,11 +26,15 @@ export function prepareCalipers(data){
     first--
   }
   // Old packets without a separate brake assembly retain their original mesh.
-  if(part!==0||first===0)return data
+  if(part!==0||first===0||cuts.length!==4)return data
   cuts.unshift(first)
   let split=idx.length
   while(split&&idx[split-1]>=first)split--
   if(split===0||split%3)return data
+  let shellMax=0,suffixMin=position.count
+  for(let k=0;k<split;k++)if(idx[k]>shellMax)shellMax=idx[k]
+  for(let k=split;k<idx.length;k++)if(idx[k]<suffixMin)suffixMin=idx[k]
+  if(shellMax>=first||suffixMin!==first)return data
   const shell=new T.BufferGeometry()
   for(const [name,a] of Object.entries(body.attributes)){
     const view=a.array.subarray(0,first*a.itemSize)

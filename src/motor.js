@@ -12,9 +12,13 @@ import {selectRims} from './rim.js'
 import {attachCabin,glazing} from './glazing.js'
 
 export const lineup = [
-  {name:'Corsa 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:305, grip:1.08, edge:.994, tint:0},
-  {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:335, grip:1.16, edge:1.04, tint:1},
-  {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:278, grip:.98, edge:.955, tint:3},
+  {name:'Corsa 6S', year:'2025', type:'Twin-turbo flat six', power:518, weight:1510, speed:435, grip:1.08, edge:.994, tint:0},
+  {name:'Falco R', year:'2026', type:'Naturally aspirated V10', power:702, weight:1430, speed:460, grip:1.16, edge:1.04, tint:1},
+  {name:'Strale 82', year:'1982', type:'Turbocharged V6', power:362, weight:1150, speed:420, grip:.98, edge:.955, tint:3},
+  {name:'Viaggio Livia Turismo', year:'2024', type:'Turbocharged inline four', power:430, weight:1540, speed:250, grip:.94, edge:.994, tint:4},
+  {name:'Viaggio Rocca Q4', year:'2024', type:'Turbocharged inline four', power:460, weight:1710, speed:235, grip:.97, edge:1.04, tint:6},
+  {name:'Viaggio Borgo Furgone', year:'2023', type:'Turbo-diesel inline four', power:240, weight:1850, speed:195, grip:.90, edge:.955, tint:7},
+  {name:'Lamborghini Aventador SVJ', year:'2019', type:'Naturally aspirated V12', power:770, weight:1525, speed:350, grip:1.19, edge:1.03, tint:2},
 ]
 export const colours=[
   ['Titanium','#626a76'],['Vermilion','#ab1e0a'],['Giallo','#f2a218'],['Alpine','#0e5148'],

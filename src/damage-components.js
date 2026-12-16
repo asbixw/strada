@@ -8,7 +8,8 @@ const {abs,min,max}=Math
 const housings=[
   [.860,.894,1.036,-.538,-.323],[.875,.873,1.006,-.623,-.410],
   [.827,.876,1.024,-.459,-.247],[.904,1.026,1.159,-.746,-.619],
-  [.951,1.109,1.242,-.836,-.711],[.878,1.065,1.250,-.761,-.634]
+  [.951,1.109,1.242,-.836,-.711],[.878,1.065,1.250,-.761,-.634],
+  [.955,.79,.915,-.615,-.415]
 ]
 
 // Identify self-contained components against pristine vertex data. Never
@@ -25,7 +26,7 @@ export function measureParts({rest,idx,ids,variant}){
     cy+=rest[j+1];cz+=rest[j+2];n++
   }
   cy/=n||1;cz/=n||1
-  const height=variant>=3?.092:.073
+  const height=variant>=3&&variant<=5?.092:.073
   let last=-1,first=0,country=false
   for(let i=0,j=0;i<=rest.length/3;i++,j+=3){
     const x=rest[j],y=rest[j+1],z=rest[j+2]

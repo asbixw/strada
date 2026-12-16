@@ -237,7 +237,7 @@ export class Drive {
       this.updateTraffic(h)
       for(const other of this.nearby){
         if(abs(other.d-this.d)>5.49)break
-        if(!other.finished)vehicleContact(this,other)
+        if(other.active&&!other.finished&&!other.wrecked&&!other.cleared)vehicleContact(this,other)
       }
       barrierContact(this)
       this.lat=this.vel*sin(this.yaw)+this.sideVel*cos(this.yaw)
