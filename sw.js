@@ -1,4 +1,4 @@
-const CACHE='strada-v-aad347c1aa'
+const CACHE='strada-v-c96ce2601f'
 const IMMUTABLE_RE=/\/(assets|models|surface|plates)\//
 
 self.addEventListener('install',e=>{
